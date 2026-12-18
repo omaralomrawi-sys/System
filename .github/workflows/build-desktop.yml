@@ -21,7 +21,8 @@ jobs:
         working-directory: id-print
         run: |
           python build.py app
-          copy dist\id-print.html desktop\app\index.html
+          New-Item -ItemType Directory -Force desktop/app | Out-Null
+          Copy-Item dist/id-print.html desktop/app/index.html
       - name: Build exe
         working-directory: id-print/desktop
         run: |
