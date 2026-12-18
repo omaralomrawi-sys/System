@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "note": "status: verified = from a standard or official catalogue; estimate = no reliable source found, editable and must be calibrated by the user; custom = user-defined. See DOCUMENT-SIZES.md for sources.",
+ "docs": [
+  {"id":"nat_id","ar":"البطاقة الوطنية الموحدة","en":"Unified National ID Card","kind":"card","edition":"2015+","w":85.6,"h":54,"faces":2,"status":"verified","source":"ISO/IEC 7810 ID-1 (85.60×53.98 mm); PRADO lists the Iraqi national card as 86×54 mm"},
+  {"id":"res_card","ar":"بطاقة السكن","en":"Residence (Housing) Card","kind":"card","edition":"current","w":90,"h":57.2,"faces":2,"status":"estimate","source":"No official size source found. 90×57.2 mm is the working value from the previous version of this program (user setting). Calibrate with a ruler."},
+  {"id":"passport_e","ar":"جواز السفر (صفحة البيانات)","en":"Passport data page","kind":"booklet","edition":"electronic / biometric","w":125,"h":88,"faces":1,"status":"verified","source":"ICAO 9303 TD3 data page 125×88 mm; PRADO IRQ-AO-03001 booklet 88×125 mm"},
+  {"id":"passport_open","ar":"جواز السفر (صفحتان مفتوحتان)","en":"Passport open spread","kind":"booklet","edition":"any","w":176,"h":125,"faces":1,"status":"estimate","source":"Two 88×125 mm booklet pages side by side (derived, not measured)"},
+  {"id":"passport_old","ar":"جواز السفر القديم","en":"Older passport (data page)","kind":"booklet","edition":"2004 model","w":126,"h":90,"faces":1,"status":"estimate","source":"PRADO lists 90×126 mm for the 2004 model booklet; data page assumed to fill the page"},
+  {"id":"driving_lic","ar":"إجازة السوق","en":"Driving licence (card)","kind":"card","edition":"c.2015 card","w":85.6,"h":54,"faces":2,"status":"verified","source":"PRADO IRQ-FO-01001 lists 86×54 mm (ID-1)"},
+  {"id":"vehicle_reg","ar":"سنوية السيارة (بطاقة)","en":"Vehicle registration (card)","kind":"card","edition":"card","w":85.6,"h":54,"faces":2,"status":"estimate","source":"Assumed ID-1 (reports that the electronic card is the size of the driving licence). Not confirmed; measure yours."},
+  {"id":"vehicle_reg_paper","ar":"سنوية السيارة (ورقية)","en":"Vehicle registration (paper)","kind":"paper","edition":"old paper","w":210,"h":148,"faces":2,"status":"estimate","source":"No source; assumed A5 landscape. Measure yours."},
+  {"id":"residency_foreign","ar":"إقامة (أجانب)","en":"Foreign residency card","kind":"card","edition":"any","w":85.6,"h":54,"faces":2,"status":"estimate","source":"Assumed ID-1; no source"},
+  {"id":"civil_old","ar":"هوية الأحوال المدنية (القديمة)","en":"Old civil-status ID","kind":"paper","edition":"pre-2015","w":105,"h":74,"faces":2,"status":"estimate","source":"No source found; placeholder (A7 landscape). Measure yours."},
+  {"id":"nationality_cert","ar":"شهادة الجنسية","en":"Nationality certificate","kind":"paper","edition":"any","w":210,"h":148,"faces":1,"status":"estimate","source":"No source; assumed A5 landscape"},
+  {"id":"employee_id","ar":"هوية موظف","en":"Employee ID","kind":"card","edition":"any","w":85.6,"h":54,"faces":2,"status":"verified","source":"ISO/IEC 7810 ID-1 (usual for plastic cards; individual issuers vary)"},
+  {"id":"university_id","ar":"هوية جامعية","en":"University ID","kind":"card","edition":"any","w":85.6,"h":54,"faces":2,"status":"verified","source":"ISO/IEC 7810 ID-1 (usual; issuers vary)"},
+  {"id":"bank_card","ar":"بطاقة مصرفية","en":"Bank card","kind":"card","edition":"any","w":85.6,"h":53.98,"faces":2,"status":"verified","source":"ISO/IEC 7810 ID-1: 85.60×53.98 mm"},
+  {"id":"plastic_card","ar":"بطاقة بلاستيكية عامة","en":"Generic plastic card","kind":"card","edition":"any","w":85.6,"h":53.98,"faces":2,"status":"verified","source":"ISO/IEC 7810 ID-1"},
+  {"id":"photo_personal","ar":"صورة شخصية","en":"Personal photo","kind":"photo","edition":"4×6 cm","w":40,"h":60,"faces":1,"status":"estimate","source":"Common studio sizes (35×45, 40×60, 50×50); no Iraqi official source verified"},
+  {"id":"photo_35x45","ar":"صورة شخصية 35×45","en":"Photo 35×45","kind":"photo","edition":"","w":35,"h":45,"faces":1,"status":"estimate","source":"Commercial sources only"},
+  {"id":"paper_a4","ar":"ورقة A4","en":"A4 paper","kind":"paper","edition":"ISO 216","w":297,"h":210,"faces":1,"status":"verified","source":"ISO 216: 210×297 mm"},
+  {"id":"paper_a5","ar":"ورقة A5","en":"A5 paper","kind":"paper","edition":"ISO 216","w":210,"h":148,"faces":1,"status":"verified","source":"ISO 216: 148×210 mm"},
+  {"id":"paper_a6","ar":"ورقة A6","en":"A6 paper","kind":"paper","edition":"ISO 216","w":148,"h":105,"faces":1,"status":"verified","source":"ISO 216: 105×148 mm"},
+  {"id":"unknown","ar":"غير معروف","en":"Unknown","kind":"unknown","edition":"","w":85.6,"h":54,"faces":1,"status":"estimate","source":"User must choose"}
+ ]
+}

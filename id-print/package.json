@@ -1,0 +1,18 @@
+{
+ "name": "id-print-dev",
+ "private": true,
+ "version": "2.0.0",
+ "dependencies": {
+  "jspdf": "2.5.2",
+  "pdfjs-dist": "3.11.174",
+  "@techstark/opencv-js": "4.10.0-release.1",
+  "tesseract.js": "5.1.1",
+  "tesseract.js-core": "5.1.1",
+  "jszip": "3.10.1",
+  "utif": "3.1.0",
+  "@fontsource/ibm-plex-sans-arabic": "5.1.0",
+  "@fontsource/cairo": "5.1.0",
+  "@tesseract.js-data/ara": "1.0.0",
+  "@tesseract.js-data/eng": "1.0.0"
+ }
+}

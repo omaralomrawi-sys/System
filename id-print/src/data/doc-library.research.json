@@ -1,0 +1,459 @@
+[
+ {
+  "id": "iq-national-id",
+  "nameAr": "البطاقة الوطنية الموحدة",
+  "nameEn": "Unified National ID card",
+  "kind": "card",
+  "edition": "2016+ polycarbonate",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 85.6,
+  "h": 53.98,
+  "status": "verified",
+  "source": "https://www.consilium.europa.eu/prado/en/IRQ-BO-01001/index.html (86x54 rounded)",
+  "keywordsFront": [
+   "جمهورية العراق",
+   "وزارة الداخلية",
+   "REPUBLIC OF IRAQ",
+   "MINISTRY OF INTERIOR",
+   "البطاقة الوطنية",
+   "المديرية العامة للجنسية",
+   "GENERAL DIRECTORATE OF NATIONALITY"
+  ],
+  "keywordsBack": [
+   "IDIRQ",
+   "<<<",
+   "IRQ"
+  ],
+  "notes": "Landscape; chip; MRZ on back; QR unconfirmed. Use ISO 85.60x53.98."
+ },
+ {
+  "id": "iq-residence-old",
+  "nameAr": "بطاقة السكن (قديمة ورقية)",
+  "nameEn": "Residence card (old paper)",
+  "kind": "paper",
+  "edition": "old paper form",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 148,
+  "h": 210,
+  "status": "estimate",
+  "source": "none found",
+  "keywordsFront": [
+   "بطاقة السكن",
+   "جمهورية العراق",
+   "وزارة الداخلية"
+  ],
+  "keywordsBack": [],
+  "notes": "Size unknown, A5 portrait is a guess; no source."
+ },
+ {
+  "id": "iq-residence-new",
+  "nameAr": "بطاقة السكن (جديدة)",
+  "nameEn": "Residence card (new card)",
+  "kind": "card",
+  "edition": "card edition (existence unconfirmed)",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 85.6,
+  "h": 53.98,
+  "status": "estimate",
+  "source": "none found; ID-1 assumption",
+  "keywordsFront": [
+   "بطاقة السكن",
+   "جمهورية العراق",
+   "وزارة الداخلية"
+  ],
+  "keywordsBack": [],
+  "notes": "No evidence the card edition exists; ID-1 assumed."
+ },
+ {
+  "id": "iq-passport-bio",
+  "nameAr": "جواز السفر الإلكتروني (البايومتري)",
+  "nameEn": "Iraqi biometric passport data page",
+  "kind": "passport",
+  "edition": "B series, 2023+",
+  "faces": [
+   "datapage"
+  ],
+  "w": 125,
+  "h": 88,
+  "status": "verified",
+  "source": "ICAO 9303 p4 TD3; PRADO IRQ-AO family 88x125",
+  "keywordsFront": [
+   "جمهورية العراق",
+   "جواز سفر",
+   "REPUBLIC OF IRAQ",
+   "PASSPORT",
+   "P<IRQ",
+   "<<<"
+  ],
+  "keywordsBack": [],
+  "notes": "TD3 125x88 landscape data page; open spread 250x88 (arithmetic); MRZ 2 lines."
+ },
+ {
+  "id": "iq-passport-2009",
+  "nameAr": "جواز السفر (طراز 2009)",
+  "nameEn": "Iraqi passport 2009 (A series)",
+  "kind": "passport",
+  "edition": "2009",
+  "faces": [
+   "datapage"
+  ],
+  "w": 125,
+  "h": 88,
+  "status": "verified",
+  "source": "https://www.consilium.europa.eu/prado/en/IRQ-AO-03001/index.html",
+  "keywordsFront": [
+   "جمهورية العراق",
+   "جواز سفر",
+   "REPUBLIC OF IRAQ",
+   "PASSPORT",
+   "P<IRQ",
+   "<<<"
+  ],
+  "keywordsBack": [],
+  "notes": "Booklet 88x125, 48 pages."
+ },
+ {
+  "id": "iq-passport-2004",
+  "nameAr": "جواز السفر (طراز 2004)",
+  "nameEn": "Iraqi passport 2004",
+  "kind": "passport",
+  "edition": "2004",
+  "faces": [
+   "datapage"
+  ],
+  "w": 126,
+  "h": 90,
+  "status": "verified",
+  "source": "https://www.consilium.europa.eu/prado/en/IRQ-AO-02001/index.html",
+  "keywordsFront": [
+   "جمهورية العراق",
+   "جواز سفر",
+   "REPUBLIC OF IRAQ",
+   "PASSPORT"
+  ],
+  "keywordsBack": [],
+  "notes": "Booklet 90x126, 36 pages, green paper cover."
+ },
+ {
+  "id": "iq-passport-ancient",
+  "nameAr": "جواز السفر القديم جداً",
+  "nameEn": "Very old Iraqi passport",
+  "kind": "passport",
+  "edition": "pre-2004",
+  "faces": [
+   "datapage"
+  ],
+  "w": 125,
+  "h": 88,
+  "status": "estimate",
+  "source": "none found",
+  "keywordsFront": [
+   "جمهورية العراق",
+   "جواز سفر"
+  ],
+  "keywordsBack": [],
+  "notes": "Size unknown; TD3-like assumed."
+ },
+ {
+  "id": "iq-driving-new",
+  "nameAr": "إجازة السوق (بطاقة ذكية)",
+  "nameEn": "Driving licence (card)",
+  "kind": "card",
+  "edition": "card, PRADO c.2015",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 85.6,
+  "h": 53.98,
+  "status": "verified",
+  "source": "https://www.consilium.europa.eu/prado/en/IRQ-FO-01001/index.html (86x54)",
+  "keywordsFront": [
+   "إجازة سوق",
+   "جمهورية العراق",
+   "وزارة الداخلية",
+   "المديرية العامة للمرور"
+  ],
+  "keywordsBack": [],
+  "notes": "Keywords other than header are estimates."
+ },
+ {
+  "id": "iq-driving-old",
+  "nameAr": "إجازة السوق (قديمة)",
+  "nameEn": "Driving licence (old)",
+  "kind": "card",
+  "edition": "old",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 85.6,
+  "h": 53.98,
+  "status": "estimate",
+  "source": "none found",
+  "keywordsFront": [
+   "إجازة سوق",
+   "جمهورية العراق"
+  ],
+  "keywordsBack": [],
+  "notes": "Size unknown."
+ },
+ {
+  "id": "iq-vehicle-old",
+  "nameAr": "سنوية السيارة (قديمة)",
+  "nameEn": "Vehicle registration (old)",
+  "kind": "paper",
+  "edition": "old paper",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 210,
+  "h": 148,
+  "status": "estimate",
+  "source": "none found; signpost-iraq says paper",
+  "keywordsFront": [
+   "سنوية",
+   "سيارة",
+   "المديرية العامة للمرور",
+   "جمهورية العراق"
+  ],
+  "keywordsBack": [],
+  "notes": "Size unknown; A5 landscape guess."
+ },
+ {
+  "id": "iq-vehicle-new",
+  "nameAr": "وثيقة تسجيل المركبة (إلكترونية)",
+  "nameEn": "Vehicle registration (new card, KRI)",
+  "kind": "card",
+  "edition": "electronic card",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 85.6,
+  "h": 53.98,
+  "status": "estimate",
+  "source": "https://shafaq.com/en/Kurdistan/KRI-launches-biometric-traffic-system (driving-licence sized)",
+  "keywordsFront": [
+   "سنوية",
+   "مركبة",
+   "المرور"
+  ],
+  "keywordsBack": [],
+  "notes": "Kurdistan region only."
+ },
+ {
+  "id": "iq-residency-foreigner",
+  "nameAr": "بطاقة الإقامة (للأجانب)",
+  "nameEn": "Residency permit card (foreigners)",
+  "kind": "card",
+  "edition": "-",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 85.6,
+  "h": 53.98,
+  "status": "estimate",
+  "source": "none found",
+  "keywordsFront": [
+   "بطاقة الإقامة",
+   "RESIDENCE",
+   "جمهورية العراق"
+  ],
+  "keywordsBack": [],
+  "notes": "No source."
+ },
+ {
+  "id": "iq-civil-id-old",
+  "nameAr": "هوية الأحوال المدنية القديمة",
+  "nameEn": "Old Civil Status ID",
+  "kind": "card",
+  "edition": "pre-2016",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 85.6,
+  "h": 53.98,
+  "status": "estimate",
+  "source": "none found",
+  "keywordsFront": [
+   "هوية الأحوال المدنية",
+   "جمهورية العراق",
+   "وزارة الداخلية"
+  ],
+  "keywordsBack": [],
+  "notes": "Size unknown."
+ },
+ {
+  "id": "iq-nationality-cert",
+  "nameAr": "شهادة الجنسية العراقية",
+  "nameEn": "Certificate of Iraqi Nationality",
+  "kind": "paper",
+  "edition": "-",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 148,
+  "h": 210,
+  "status": "estimate",
+  "source": "none found",
+  "keywordsFront": [
+   "شهادة الجنسية",
+   "جمهورية العراق",
+   "وزارة الداخلية"
+  ],
+  "keywordsBack": [],
+  "notes": "Size unknown; A5 portrait guess."
+ },
+ {
+  "id": "id1-generic",
+  "nameAr": "هوية موظف / طالب (ID-1)",
+  "nameEn": "Employee / university ID",
+  "kind": "card",
+  "edition": "ID-1",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 85.6,
+  "h": 53.98,
+  "status": "verified",
+  "source": "https://www.iso.org/standard/31432.html",
+  "keywordsFront": [],
+  "keywordsBack": [],
+  "notes": "ID-1 standard; actual local cards vary (estimate)."
+ },
+ {
+  "id": "bank-card",
+  "nameAr": "بطاقة مصرفية",
+  "nameEn": "Bank card (ISO/IEC 7810 ID-1)",
+  "kind": "card",
+  "edition": "ID-1",
+  "faces": [
+   "front",
+   "back"
+  ],
+  "w": 85.6,
+  "h": 53.98,
+  "status": "verified",
+  "source": "https://www.iso.org/standard/31432.html",
+  "keywordsFront": [],
+  "keywordsBack": [],
+  "notes": "Corner radius 3.18 mm is nominal (Wikipedia range 2.88-3.48), status estimate."
+ },
+ {
+  "id": "photo-35x45",
+  "nameAr": "صورة شخصية 3.5x4.5",
+  "nameEn": "Passport photo 35x45",
+  "kind": "photo",
+  "edition": "-",
+  "faces": [
+   "front"
+  ],
+  "w": 35,
+  "h": 45,
+  "status": "estimate",
+  "source": "https://passportranker.org/passport-size-photo/iraq (commercial)",
+  "keywordsFront": [],
+  "keywordsBack": [],
+  "notes": ""
+ },
+ {
+  "id": "photo-40x60",
+  "nameAr": "صورة شخصية 4x6",
+  "nameEn": "Photo 40x60",
+  "kind": "photo",
+  "edition": "-",
+  "faces": [
+   "front"
+  ],
+  "w": 40,
+  "h": 60,
+  "status": "estimate",
+  "source": "none found",
+  "keywordsFront": [],
+  "keywordsBack": [],
+  "notes": ""
+ },
+ {
+  "id": "photo-50x50",
+  "nameAr": "صورة شخصية 5x5",
+  "nameEn": "Photo 50x50",
+  "kind": "photo",
+  "edition": "-",
+  "faces": [
+   "front"
+  ],
+  "w": 50,
+  "h": 50,
+  "status": "estimate",
+  "source": "none found",
+  "keywordsFront": [],
+  "keywordsBack": [],
+  "notes": "51x51 (2x2 in) used for some visas."
+ },
+ {
+  "id": "a4",
+  "nameAr": "A4",
+  "nameEn": "A4",
+  "kind": "paper",
+  "edition": "ISO 216",
+  "faces": [
+   "page"
+  ],
+  "w": 210,
+  "h": 297,
+  "status": "verified",
+  "source": "ISO 216",
+  "keywordsFront": [],
+  "keywordsBack": [],
+  "notes": "Not searched this run."
+ },
+ {
+  "id": "a5",
+  "nameAr": "A5",
+  "nameEn": "A5",
+  "kind": "paper",
+  "edition": "ISO 216",
+  "faces": [
+   "page"
+  ],
+  "w": 148,
+  "h": 210,
+  "status": "verified",
+  "source": "ISO 216",
+  "keywordsFront": [],
+  "keywordsBack": [],
+  "notes": "Not searched this run."
+ },
+ {
+  "id": "a6",
+  "nameAr": "A6",
+  "nameEn": "A6",
+  "kind": "paper",
+  "edition": "ISO 216",
+  "faces": [
+   "page"
+  ],
+  "w": 105,
+  "h": 148,
+  "status": "verified",
+  "source": "ISO 216",
+  "keywordsFront": [],
+  "keywordsBack": [],
+  "notes": "Not searched this run."
+ }
+]

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src data:; connect-src data: blob: 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ID Print — طباعة المستمسكات</title>
+<!--@CSS-->
+</head>
+<body>
+<div id="app">
+ <header id="top">
+  <div class="brand"><div class="logo"><i data-ic="card" data-s="16"></i></div><span class="nm" data-t="appName"></span></div>
+  <div class="tgroup">
+   <button class="tb" id="bNew" data-tt="tt_new"><i data-ic="file"></i><span class="lb" data-t="new"></span></button>
+   <button class="tb" id="bOpen" data-tt="tt_open"><i data-ic="open"></i><span class="lb" data-t="open"></span></button>
+   <button class="tb" id="bSave" data-tt="tt_save"><i data-ic="save"></i><span class="lb" data-t="save"></span></button>
+  </div>
+  <div class="tgroup">
+   <button class="ib" id="bUndo" data-tt="tt_undo"><i data-ic="undo"></i></button>
+   <button class="ib" id="bRedo" data-tt="tt_redo"><i data-ic="redo"></i></button>
+  </div>
+  <div class="tgroup">
+   <button class="tb" id="bImport" data-tt="tt_import"><i data-ic="import"></i><span class="lb" data-t="import"></span></button>
+   <button class="tb" id="bSmart" data-tt="tt_smart"><i data-ic="magic"></i><span class="lb" data-t="smartImport"></span></button>
+   <button class="tb" id="bArrange" data-tt="tt_arrange"><i data-ic="wand"></i><span class="lb" data-t="autoArrange"></span></button>
+  </div>
+  <div class="sp"></div>
+  <div class="tgroup">
+   <button class="tb" id="bPreview" data-tt="tt_preview"><i data-ic="eye"></i><span class="lb" data-t="preview"></span></button>
+   <button class="tb" id="bPdf" data-tt="tt_pdf"><i data-ic="pdf"></i><span class="lb" data-t="exportPdf"></span></button>
+   <button class="tb pri" id="bPrint" data-tt="tt_print"><i data-ic="print"></i><span class="lb" data-t="print"></span></button>
+  </div>
+  <div class="tgroup">
+   <button class="ib" id="bNewTx" data-tt="tt_newtx"><i data-ic="broom"></i></button>
+   <button class="ib" id="bFull" data-tt="tt_full"><i data-ic="maximize"></i></button>
+   <button class="ib" id="bSettings" data-tt="tt_settings"><i data-ic="settings"></i></button>
+   <button class="ib" id="bTheme" data-tt="tt_theme"></button>
+   <button class="ib" id="bLang" data-tt="tt_lang" style="width:auto;padding:0 8px;font-weight:600">EN</button>
+  </div>
+ </header>
+ <div id="main">
+  <section id="workWrap">
+   <div id="corner">mm</div><canvas id="rulerH"></canvas><canvas id="rulerV"></canvas>
+   <div id="work" tabindex="0"><div id="stage"><div id="page"><div id="pageGrid"></div><div id="marginBox"></div><div id="frames"></div><div id="overlay"></div><div id="marq"></div></div></div></div>
+   <div id="floatTb"></div>
+   <div id="hint"></div>
+   <div id="zoomHud">
+    <button class="ib" id="zOut" data-tt="tt_zout"><i data-ic="zoomout"></i></button>
+    <button class="zp" id="zPct" data-tt="tt_z100">100%</button>
+    <button class="ib" id="zIn" data-tt="tt_zin"><i data-ic="zoomin"></i></button>
+    <button class="ib" id="zFit" data-tt="tt_zfit"><i data-ic="fit"></i></button>
+    <button class="ib" id="zFitW" data-tt="tt_zfitw"><i data-ic="fitw"></i></button>
+    <button class="ib" id="zHand" data-tt="tt_hand"><i data-ic="hand"></i></button>
+   </div>
+   <button class="btn" id="fullExit"><i data-ic="x"></i><span data-t="exitFull"></span></button>
+  </section>
+  <div class="splitter" id="split1" data-tt="tt_split"></div>
+  <aside id="side">
+   <div class="pane" id="paneTop">
+    <div class="tabs" data-pane="top">
+     <button data-tab="files" class="on"><i data-ic="folder"></i><span data-t="tabFiles"></span></button>
+     <button data-tab="docs"><i data-ic="card"></i><span data-t="tabDocs"></span></button>
+     <button data-tab="tpl"><i data-ic="layout"></i><span data-t="tabTpl"></span></button>
+     <button data-tab="saved"><i data-ic="star"></i><span data-t="tabSaved"></span></button>
+     <button class="cl ib" data-collapse="paneTop"><i data-ic="chevD"></i></button>
+    </div>
+    <div class="pbody" id="topBody"></div>
+   </div>
+   <div class="hsplit" id="split2" data-tt="tt_split"></div>
+   <div class="pane" id="paneBot">
+    <div class="tabs" data-pane="bot">
+     <button data-tab="props" class="on"><i data-ic="sliders"></i><span data-t="tabProps"></span></button>
+     <button data-tab="pageset"><i data-ic="page"></i><span data-t="tabPage"></span></button>
+     <button data-tab="smart"><i data-ic="magic"></i><span data-t="tabSmart"></span></button>
+     <button class="cl ib" data-collapse="paneBot"><i data-ic="chevD"></i></button>
+    </div>
+    <div class="pbody" id="botBody"></div>
+   </div>
+  </aside>
+ </div>
+ <footer id="bottom">
+  <div class="pg" id="pgList"></div>
+  <button class="ib" id="pgAdd" data-tt="tt_pgadd"><i data-ic="plus"></i></button>
+  <button class="ib" id="pgDup" data-tt="tt_pgdup"><i data-ic="copy"></i></button>
+  <button class="ib" id="pgDel" data-tt="tt_pgdel"><i data-ic="trash"></i></button>
+  <span class="sep"></span><span id="docCount"></span><span class="sep"></span><span id="paperInfo"></span>
+  <span class="sp"></span>
+  <span id="status"></span><span class="sep"></span>
+  <button class="ib" id="bSide" data-tt="tt_side"><i data-ic="sidebar"></i></button>
+ </footer>
+</div>
+<div id="busy"><div class="box"><b id="busyMsg"></b><div id="busyTrack"><div id="busyBar"></div></div><button class="btn" id="busyCancel" data-t="cancel"></button></div></div>
+<div id="toast"></div><div id="tip"></div><div id="printRoot"></div>
+<input type="file" id="fileIn" multiple hidden>
+<input type="file" id="projIn" accept=".json,.idprint,application/json" hidden>
+<!--@LIBS-->
+<!--@DATA-->
+<!--@ASSETS-->
+<!--@JS-->
+</body>
+</html>
