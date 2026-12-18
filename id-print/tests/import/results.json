@@ -1,0 +1,458 @@
+[
+ {
+  "m": "file",
+  "name": "jpg decode 640x400 + JFIF 300dpi → 54.19 mm",
+  "ok": true,
+  "info": "{\"kind\":\"image\",\"w\":640,\"h\":400,\"mmW\":54.19,\"mmH\":33.87,\"i\":0,\"tot\":1,\"name\":\"a.jpg\",\"sz\":15728,\"type\":\"image/jpeg\",\"dpi\":300}"
+ },
+ {
+  "m": "file",
+  "name": "png decode 500x320 + pHYs 254dpi → 50 mm",
+  "ok": true,
+  "info": "{\"kind\":\"image\",\"w\":500,\"h\":320,\"mmW\":50,\"mmH\":32,\"i\":0,\"tot\":1,\"name\":\"b.png\",\"sz\":1746,\"type\":\"image/png\",\"dpi\":254}"
+ },
+ {
+  "m": "file",
+  "name": "webp decode (re-encoded to PNG)",
+  "ok": true,
+  "info": "{\"kind\":\"image\",\"w\":400,\"h\":300,\"mmW\":null,\"mmH\":null,\"i\":0,\"tot\":1,\"name\":\"c.webp\",\"sz\":14626,\"type\":\"image/png\",\"dpi\":null}"
+ },
+ {
+  "m": "file",
+  "name": "bmp decode",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "file",
+  "name": "gif decode",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "file",
+  "name": "tiff 2 pages, dpi 200 → 76.2 mm",
+  "ok": true,
+  "info": "[[600,400,76.2,\"f (p1)\"],[300,500,38.1,\"f (p2)\"]]"
+ },
+ {
+  "m": "file",
+  "name": "pdf 3 pages with physical mm",
+  "ok": true,
+  "info": "[[210,297,2480,3508],[210,148,2480,1748],[100,60,1181,709]]"
+ },
+ {
+  "m": "file",
+  "name": "pdf A4 rendered at 300 dpi (2480x3508 ±2)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "file",
+  "name": "corrupt file rejected",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "file",
+  "name": "pdfInfo + pdfThumb",
+  "ok": true,
+  "info": "{\"pages\":3,\"mm\":[{\"w\":210,\"h\":297},{\"w\":210,\"h\":148},{\"w\":100,\"h\":60}]} thumb 2207B"
+ },
+ {
+  "m": "file",
+  "name": "decodeFile pages option",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "file",
+  "name": "maxPx cap respected",
+  "ok": true,
+  "info": "[841,1189,999949]"
+ },
+ {
+  "m": "file",
+  "name": "100-page PDF decoded sequentially",
+  "ok": true,
+  "info": "{\"n\":100,\"len\":100,\"ms\":1654,\"heapMB\":0,\"blobMB\":1.1,\"w\":787,\"h\":472}"
+ },
+ {
+  "m": "file",
+  "name": "addFiles fills 4 empty frames, 5th stays in tray",
+  "ok": true,
+  "info": "{\"filled\":4,\"imgs\":5,\"order\":[\"b:true\",\"f:true\",\"b:true\",\"f:true\"],\"hist\":1}"
+ },
+ {
+  "m": "file",
+  "name": "front frame filled before back (pair order)",
+  "ok": true,
+  "info": "b:true,f:true,b:true,f:true"
+ },
+ {
+  "m": "file",
+  "name": "placement is a single undo step",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "file",
+  "name": "undo empties frames, images stay in store",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "file",
+  "name": "addFiles with frameId → that frame first, then next empty",
+  "ok": true,
+  "info": "false,false,true,true|target:true"
+ },
+ {
+  "m": "file",
+  "name": "single file goes to FRONT of first pair",
+  "ok": true,
+  "info": "b:false,f:true,b:false,f:false"
+ },
+ {
+  "m": "file",
+  "name": "addFiles multi-page PDF+TIFF → 5 images",
+  "ok": true,
+  "info": "{\"keys\":5,\"names\":[\"three (p1)\",\"three (p2)\",\"three (p3)\",\"f (p1)\",\"f (p2)\"],\"filled\":4,\"info\":{\"src\":\"three.pdf\",\"page\":0,\"total\":3,\"mmW\":210,\"mmH\":297,\"dpi\":300}}"
+ },
+ {
+  "m": "file",
+  "name": "corrupt file skipped, rest imported",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "file",
+  "name": "drop 2 image keys on a pair frame fills both pair faces",
+  "ok": true,
+  "info": "false,false,true,true"
+ },
+ {
+  "m": "file",
+  "name": "DOM drop on #work routes to frame under cursor",
+  "ok": true,
+  "info": "false,false,false,true"
+ },
+ {
+  "m": "file",
+  "name": "OS file drop imports supported files, ignores .txt",
+  "ok": true,
+  "info": "2/2"
+ },
+ {
+  "m": "file",
+  "name": "cancel stops a 100-page import part-way and closes the overlay",
+  "ok": true,
+  "info": "{\"n\":4,\"busy\":false}"
+ },
+ {
+  "m": "file",
+  "name": "tray shows 5 tiles with 4 ✓ used marks",
+  "ok": true,
+  "info": "{\"tiles\":5,\"used\":4}"
+ },
+ {
+  "m": "file",
+  "name": "tray remove refuses used images, removes unused",
+  "ok": true,
+  "info": "{\"usedKept\":true,\"unusedGone\":true}"
+ },
+ {
+  "m": "file",
+  "name": "markUsed updates ✓ after clearing a frame",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "m": "file",
+  "name": "tray dragstart sets application/x-idp-img",
+  "ok": true,
+  "info": "[\"gw6s0lf1s5\"]"
+ },
+ {
+  "m": "file",
+  "name": "file browser lists 1 folder + 4 files with thumbnails (jpg/pdf/tif/png)",
+  "ok": true,
+  "info": "[true,true,true,true]"
+ },
+ {
+  "m": "file",
+  "name": "shift-select range + drag payload resolves to File objects",
+  "ok": true,
+  "info": "{\"dirs\":1,\"files\":4,\"thumbs\":[true,true,true,true],\"sel\":3,\"resolved\":[\"a.jpg\",\"b.png\",\"f.tif\"],\"crumbs\":\"Scans\"}"
+ },
+ {
+  "m": "file",
+  "name": "open sub-folder",
+  "ok": true,
+  "info": "[2,1]"
+ },
+ {
+  "m": "file",
+  "name": "double-click file → first empty frame",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "m": "file",
+  "name": "scanner without desktop app → honest message",
+  "ok": true,
+  "info": "استيراد الماسح الضوئي متاح في تطبيق ويندوز المكتبي فقط."
+ },
+ {
+  "m": "file",
+  "name": "import dialog opens with options",
+  "ok": true,
+  "info": "6"
+ },
+ {
+  "m": "file",
+  "name": "Files.forget via Tx.releaseImages",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "file",
+  "name": "no external network requests",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "file",
+  "name": "no page errors",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "jpg decode 640x400 + JFIF 300dpi → 54.19 mm",
+  "ok": true,
+  "info": "{\"kind\":\"image\",\"w\":640,\"h\":400,\"mmW\":54.19,\"mmH\":33.87,\"i\":0,\"tot\":1,\"name\":\"a.jpg\",\"sz\":15728,\"type\":\"image/jpeg\",\"dpi\":300}"
+ },
+ {
+  "m": "http",
+  "name": "png decode 500x320 + pHYs 254dpi → 50 mm",
+  "ok": true,
+  "info": "{\"kind\":\"image\",\"w\":500,\"h\":320,\"mmW\":50,\"mmH\":32,\"i\":0,\"tot\":1,\"name\":\"b.png\",\"sz\":1746,\"type\":\"image/png\",\"dpi\":254}"
+ },
+ {
+  "m": "http",
+  "name": "webp decode (re-encoded to PNG)",
+  "ok": true,
+  "info": "{\"kind\":\"image\",\"w\":400,\"h\":300,\"mmW\":null,\"mmH\":null,\"i\":0,\"tot\":1,\"name\":\"c.webp\",\"sz\":14626,\"type\":\"image/png\",\"dpi\":null}"
+ },
+ {
+  "m": "http",
+  "name": "bmp decode",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "gif decode",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "tiff 2 pages, dpi 200 → 76.2 mm",
+  "ok": true,
+  "info": "[[600,400,76.2,\"f (p1)\"],[300,500,38.1,\"f (p2)\"]]"
+ },
+ {
+  "m": "http",
+  "name": "pdf 3 pages with physical mm",
+  "ok": true,
+  "info": "[[210,297,2480,3508],[210,148,2480,1748],[100,60,1181,709]]"
+ },
+ {
+  "m": "http",
+  "name": "pdf A4 rendered at 300 dpi (2480x3508 ±2)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "corrupt file rejected",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "pdfInfo + pdfThumb",
+  "ok": true,
+  "info": "{\"pages\":3,\"mm\":[{\"w\":210,\"h\":297},{\"w\":210,\"h\":148},{\"w\":100,\"h\":60}]} thumb 2207B"
+ },
+ {
+  "m": "http",
+  "name": "decodeFile pages option",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "maxPx cap respected",
+  "ok": true,
+  "info": "[841,1189,999949]"
+ },
+ {
+  "m": "http",
+  "name": "100-page PDF decoded sequentially",
+  "ok": true,
+  "info": "{\"n\":100,\"len\":100,\"ms\":1659,\"heapMB\":0,\"blobMB\":1.1,\"w\":787,\"h\":472}"
+ },
+ {
+  "m": "http",
+  "name": "addFiles fills 4 empty frames, 5th stays in tray",
+  "ok": true,
+  "info": "{\"filled\":4,\"imgs\":5,\"order\":[\"b:true\",\"f:true\",\"b:true\",\"f:true\"],\"hist\":1}"
+ },
+ {
+  "m": "http",
+  "name": "front frame filled before back (pair order)",
+  "ok": true,
+  "info": "b:true,f:true,b:true,f:true"
+ },
+ {
+  "m": "http",
+  "name": "placement is a single undo step",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "undo empties frames, images stay in store",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "addFiles with frameId → that frame first, then next empty",
+  "ok": true,
+  "info": "false,false,true,true|target:true"
+ },
+ {
+  "m": "http",
+  "name": "single file goes to FRONT of first pair",
+  "ok": true,
+  "info": "b:false,f:true,b:false,f:false"
+ },
+ {
+  "m": "http",
+  "name": "addFiles multi-page PDF+TIFF → 5 images",
+  "ok": true,
+  "info": "{\"keys\":5,\"names\":[\"three (p1)\",\"three (p2)\",\"three (p3)\",\"f (p1)\",\"f (p2)\"],\"filled\":4,\"info\":{\"src\":\"three.pdf\",\"page\":0,\"total\":3,\"mmW\":210,\"mmH\":297,\"dpi\":300}}"
+ },
+ {
+  "m": "http",
+  "name": "corrupt file skipped, rest imported",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "drop 2 image keys on a pair frame fills both pair faces",
+  "ok": true,
+  "info": "false,false,true,true"
+ },
+ {
+  "m": "http",
+  "name": "DOM drop on #work routes to frame under cursor",
+  "ok": true,
+  "info": "false,false,false,true"
+ },
+ {
+  "m": "http",
+  "name": "OS file drop imports supported files, ignores .txt",
+  "ok": true,
+  "info": "2/2"
+ },
+ {
+  "m": "http",
+  "name": "cancel stops a 100-page import part-way and closes the overlay",
+  "ok": true,
+  "info": "{\"n\":7,\"busy\":false}"
+ },
+ {
+  "m": "http",
+  "name": "tray shows 5 tiles with 4 ✓ used marks",
+  "ok": true,
+  "info": "{\"tiles\":5,\"used\":4}"
+ },
+ {
+  "m": "http",
+  "name": "tray remove refuses used images, removes unused",
+  "ok": true,
+  "info": "{\"usedKept\":true,\"unusedGone\":true}"
+ },
+ {
+  "m": "http",
+  "name": "markUsed updates ✓ after clearing a frame",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "m": "http",
+  "name": "tray dragstart sets application/x-idp-img",
+  "ok": true,
+  "info": "[\"69ohx3b7kz\"]"
+ },
+ {
+  "m": "http",
+  "name": "file browser lists 1 folder + 4 files with thumbnails (jpg/pdf/tif/png)",
+  "ok": true,
+  "info": "[true,true,true,true]"
+ },
+ {
+  "m": "http",
+  "name": "shift-select range + drag payload resolves to File objects",
+  "ok": true,
+  "info": "{\"dirs\":1,\"files\":4,\"thumbs\":[true,true,true,true],\"sel\":3,\"resolved\":[\"a.jpg\",\"b.png\",\"f.tif\"],\"crumbs\":\"Scans\"}"
+ },
+ {
+  "m": "http",
+  "name": "open sub-folder",
+  "ok": true,
+  "info": "[2,1]"
+ },
+ {
+  "m": "http",
+  "name": "double-click file → first empty frame",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "m": "http",
+  "name": "scanner without desktop app → honest message",
+  "ok": true,
+  "info": "استيراد الماسح الضوئي متاح في تطبيق ويندوز المكتبي فقط."
+ },
+ {
+  "m": "http",
+  "name": "import dialog opens with options",
+  "ok": true,
+  "info": "6"
+ },
+ {
+  "m": "http",
+  "name": "Files.forget via Tx.releaseImages",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "no external network requests",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "m": "http",
+  "name": "no page errors",
+  "ok": true,
+  "info": ""
+ }
+]

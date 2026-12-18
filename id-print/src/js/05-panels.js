@@ -34,6 +34,7 @@ const Panels={
     $$('[data-collapse]').forEach(b=>b.onclick=()=>{const k=b.dataset.collapse==='paneTop'?'topCol':'botCol';this.ui[k]=!this.ui[k];if(this.ui.topCol&&this.ui.botCol)this.ui[k==='topCol'?'botCol':'topCol']=false;this.applyUi();});
     $('#bSide').onclick=()=>{this.ui.sideHidden=!this.ui.sideHidden;this.applyUi();};
     $('#fullExit').onclick=()=>this.fullWorkspace(false);$('#bFull').onclick=()=>this.fullWorkspace(!document.body.classList.contains('fullws'));
+    new ResizeObserver(()=>this.applyUi()).observe($('#main'));
     this.showTop();this.showBot();
   },
   splitter(el,axis,onMove,onReset){
@@ -44,7 +45,7 @@ const Panels={
   },
   applyUi(){
     const u=this.ui,side=$('#side');
-    side.style.width=u.sideW+'px';side.classList.toggle('collapsed',u.sideHidden);$('#split1').classList.toggle('collapsed',u.sideHidden);
+    const mw=$('#main').clientWidth;side.style.width=clamp(u.sideW,240,Math.max(240,mw?mw-340:u.sideW))+'px';side.classList.toggle('collapsed',u.sideHidden);$('#split1').classList.toggle('collapsed',u.sideHidden);
     $('#paneTop').classList.toggle('collapsed',u.topCol);$('#paneBot').classList.toggle('collapsed',u.botCol);
     const bot=$('#paneBot');if(u.botH&&!u.botCol){bot.style.flex=`0 0 ${u.botH}px`;}else if(!u.botCol)bot.style.flex='';else bot.style.flex='';
     $('#paneTop').style.flex=u.topCol?'':'1 1 0';

@@ -61,18 +61,20 @@ const View={
   /* ---- rulers ---- */
   drawRulers(){
     if(!S.set.rulers)return;
-    const dpr=devicePixelRatio||1,css=getComputedStyle(document.documentElement);const fg=css.getPropertyValue('--mut').trim()||'#667',bg=css.getPropertyValue('--panel').trim()||'#fff',ac=css.getPropertyValue('--acc').trim()||'#36f';
+    const dpr=devicePixelRatio||1,css=getComputedStyle(document.documentElement);const fg=css.getPropertyValue('--txt').trim()||'#223',bg=css.getPropertyValue('--panel').trim()||'#fff',ac=css.getPropertyValue('--acc').trim()||'#36f';
     const sc=this.scale(),w=this.work,pl=this.pageEl.offsetLeft-w.scrollLeft,pt=this.pageEl.offsetTop-w.scrollTop;
     const steps=[1,2,5,10,20,50,100];let step=steps.find(s=>s*sc>=7)||100;const lab=steps.find(s=>s*sc>=38)||100;
     const drawOne=(cv,horiz)=>{
       const len=horiz?w.clientWidth:w.clientHeight;const W=horiz?len:22,H=horiz?22:len;
       if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
-      const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle=bg;x.fillRect(0,0,W,H);x.fillStyle=fg;x.strokeStyle=fg;x.lineWidth=1;x.font='9px '+getComputedStyle(document.body).fontFamily;x.textBaseline='top';
+      const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle=bg;x.fillRect(0,0,W,H);x.fillStyle=fg;x.strokeStyle=fg;x.lineWidth=1;x.font='10px '+getComputedStyle(document.body).fontFamily;x.textBaseline='top';
       const off=horiz?pl:pt,total=horiz?PW():PH();
       x.fillStyle='rgba(120,130,150,.10)';if(horiz)x.fillRect(off,0,total*sc,H);else x.fillRect(0,off,W,total*sc);
+      x.fillStyle=fg;x.globalAlpha=.8;
       for(let mm=0;mm<=total+.001;mm+=step){const p=off+mm*sc;if(p<-20||p>len+20)continue;const major=mm%lab===0,mid=mm%(lab/ (lab>=10?2:1))===0;const l=major?12:(mm%(step*5)===0?8:5);
         x.beginPath();if(horiz){x.moveTo(p+.5,22);x.lineTo(p+.5,22-l);}else{x.moveTo(22,p+.5);x.lineTo(22-l,p+.5);}x.stroke();
         if(major){if(horiz){x.fillText(String(mm),p+3,2);}else{x.save();x.translate(2,p+3);x.rotate(-Math.PI/2);x.textAlign='right';x.fillText(String(mm),0,0);x.restore();}}}
+      x.globalAlpha=1;
       // selection extent + pointer marker
       const sel=selItems();if(sel.length){const a=horiz?Math.min(...sel.map(i=>i.x)):Math.min(...sel.map(i=>i.y)),b=horiz?Math.max(...sel.map(i=>i.x+i.w)):Math.max(...sel.map(i=>i.y+i.h));x.fillStyle=ac;x.globalAlpha=.25;if(horiz)x.fillRect(off+a*sc,0,(b-a)*sc,H);else x.fillRect(0,off+a*sc,W,(b-a)*sc);x.globalAlpha=1;}
       if(View.ptr){const p=off+(horiz?View.ptr.x:View.ptr.y)*sc;x.strokeStyle=ac;x.beginPath();if(horiz){x.moveTo(p+.5,0);x.lineTo(p+.5,22);}else{x.moveTo(0,p+.5);x.lineTo(22,p+.5);}x.stroke();}

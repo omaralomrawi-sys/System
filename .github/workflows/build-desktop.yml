@@ -1,4 +1,4 @@
-name: Build ID Print (Windows exe)
+name: Build ID Print V2 (Windows exe)
 on:
   workflow_dispatch:
   push:
@@ -10,6 +10,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Fetch third-party libraries and models (npm + pip, bundled into the app, no runtime downloads)
+        working-directory: id-print
+        run: |
+          npm ci
+          python tools/vendor.py
+      - name: Build offline app
+        working-directory: id-print
+        run: |
+          python build.py app
+          copy dist\id-print.html desktop\app\index.html
       - name: Build exe
         working-directory: id-print/desktop
         run: |

@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:768}});p.on('console',m=>console.log('C:',m.text()));p.on('pageerror',e=>console.log('E',e.message));
+await p.goto('file:///tmp/claude-0/s/328317368914/scratchpad/fb/web/index.html');await p.waitForFunction(()=>window.__ready);
+await p.evaluate(()=>{window.Vision={async analyzePage(bmp){return{page:{},docs:[{quad:[[0,0],[10,0],[10,10],[0,10]],canvas:(()=>{const c=document.createElement('canvas');c.width=10;c.height=10;return c})(),classification:{top:[{typeId:'nat_id',side:'front',score:.9,evidence:[]}],decided:true}}]};}}});
+await p.evaluate(()=>Smart.open({noPick:true}));
+const files=fs.readdirSync('out/pages').sort().slice(0,3).map(f=>path.resolve('out/pages/'+f));
+const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.click('.sm-lh .btn.sm >> nth=0')]);await fc.setFiles(files);
+await p.waitForFunction(()=>Smart.st.items.length===3);
+console.log(await p.evaluate(()=>{const I=Smart.st.items;return [Smart.ham(I[0].hash,I[1].hash),Smart.colDist(I[0].col,I[1].col),Smart.ham(I[0].hash,I[2].hash),Smart.colDist(I[0].col,I[2].col)]}));
+await b.close();})();

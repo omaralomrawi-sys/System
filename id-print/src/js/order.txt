@@ -10,4 +10,5 @@
 09-editor.js
 10-export.js
 11-main.js
+vision/classifier-rules.js
 vision/client.js

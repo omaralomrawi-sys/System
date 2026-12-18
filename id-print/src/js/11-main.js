@@ -61,7 +61,7 @@ I18N({loaded:['تم التحميل','Loaded']});
 
 /* ---------- transactions & wipe (privacy) ---------- */
 const Tx={
-  releaseImages(){Img.clearAll();Hist.u=[];Hist.r=[];S.sel=new Set();Files&&Files.forget&&Files.forget();},
+  releaseImages(){Img.clearAll();Hist.u=[];Hist.r=[];S.sel=new Set();Files&&Files.forget&&Files.forget();typeof Import!=='undefined'&&Import.releasePdfs&&Import.releasePdfs();},
   async newTransaction(){
     if(!await confirmBox(t('newTxMsg'),{ok:t('newTx'),danger:true}))return;
     S.pages.forEach(p=>p.items.forEach(i=>{i.img=null;i.origImg=null;}));this.releaseImages();await IDB.del('autoProject');S.dirty=false;

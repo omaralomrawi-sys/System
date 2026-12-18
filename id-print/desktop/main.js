@@ -1,9 +1,11 @@
 // ID Print – Electron shell: gives the web app full access to the computer's files (Desktop, Documents, drives…).
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, session } = require('electron');
+const os = require('os');
+const { execFile } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
-const FILE_RE = /\.(jpe?g|png|webp|bmp|gif|pdf)$/i;
+const FILE_RE = /\.(jpe?g|png|webp|bmp|gif|tiff?|pdf)$/i;
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -13,6 +15,34 @@ function createWindow() {
   });
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
 }
+
+// Privacy: the app never needs the network. Block every request that is not a local file/blob/data URL.
+function blockNetwork() {
+  session.defaultSession.webRequest.onBeforeRequest((details, cb) => {
+    const u = details.url;
+    cb({ cancel: !(/^(file|blob|data|devtools|chrome-extension):/i.test(u)) });
+  });
+}
+
+// Windows scanner import through WIA (Windows Image Acquisition) with the system's own scanner dialog.
+// NOTE: needs a real scanner on Windows; it could not be tested in the Linux build environment.
+ipcMain.handle('scan', async () => {
+  if (process.platform !== 'win32') return { ok: false, error: 'Scanner import is only available on Windows (WIA).' };
+  const out = path.join(os.tmpdir(), 'idprint-scan-' + Date.now() + '.png');
+  const ps = `$ErrorActionPreference='Stop';$d=New-Object -ComObject WIA.CommonDialog;` +
+    `$i=$d.ShowAcquireImage(1,1,0x20000,'{B96B3CAF-0728-11D3-9D7B-0000F81EF32E}',$false,$true,$false);` +
+    `if($i -eq $null){exit 3};$i.SaveFile('${out.replace(/'/g, "''")}')`;
+  return await new Promise(resolve => {
+    execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', ps], { timeout: 300000 }, async (err) => {
+      try {
+        if (err) return resolve({ ok: false, error: err.code === 3 ? 'cancelled' : String(err.message || err) });
+        const buf = await fs.promises.readFile(out);
+        fs.promises.unlink(out).catch(() => {});
+        resolve({ ok: true, files: [{ name: 'scan-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.png', mime: 'image/png', base64: buf.toString('base64') }] });
+      } catch (e) { resolve({ ok: false, error: String(e.message || e) }); }
+    });
+  });
+});
 
 ipcMain.handle('places', () => {
   const out = [];
@@ -60,6 +90,7 @@ ipcMain.handle('read', async (_e, p) => {
 });
 
 app.whenReady().then(() => {
+  blockNetwork();
   createWindow();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });
