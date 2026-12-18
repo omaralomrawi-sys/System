@@ -110,8 +110,9 @@ function applyLang(){
   $$('[data-ph]').forEach(e=>{e.placeholder=t(e.dataset.ph);});
 }
 function setLang(l){lang=l;LS.set('idp.lang',l);applyLang();const b=$('#bLang');if(b)b.textContent=l==='ar'?'EN':'ع';if(typeof Panels!=='undefined'&&Panels.showTop){App.renderAll();Panels.showTop();Panels.showBot();View.drawRulers();}}
-let theme=LS.get('idp.theme',(matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
-function applyTheme(){document.documentElement.dataset.theme=theme;const b=$('#bTheme');if(b)b.innerHTML=ic(theme==='dark'?'sun':'moon');}
+let theme=LS.get('idp.theme','light'); // 'light' | 'dark' | 'auto' (follow the system)
+const themeResolved=()=>theme==='auto'?((matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'):theme;
+function applyTheme(){document.documentElement.dataset.theme=themeResolved();const b=$('#bTheme');if(b)b.innerHTML=ic(themeResolved()==='dark'?'sun':'moon');}
 
 /* ---- toast / busy / dialogs ---- */
 function toast(m,kind){const el=$('#toast');if(!el)return;el.textContent=m;el.dataset.kind=kind||'';el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2800);}
