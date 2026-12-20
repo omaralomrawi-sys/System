@@ -97,6 +97,7 @@ function bindKeys(){
   document.addEventListener('keydown',e=>{
     if(document.querySelector('.modal-bg')&&!e.ctrlKey)return;
     const k=e.key,c=e.ctrlKey||e.metaKey;
+    if((k==='Escape'||k==='Enter')&&View.adjust){View.endAdjust();return;}
     if(k==='Escape'){Menu.hide();if(document.body.classList.contains('fullws'))Panels.fullWorkspace(false);else if(S.sel.size){S.sel=new Set();App.renderAll();}return;}
     if(typing(e))return;
     if(k===' '&&!Drag.spaceDown){e.preventDefault();Drag.spaceDown=true;View.work.classList.add('pan');return;}

@@ -43,6 +43,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 #overlay{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:20}
 .frame{position:absolute;display:grid;place-items:center;cursor:move;user-select:none;touch-action:none;background:repeating-linear-gradient(45deg,#f7f8fb,#f7f8fb 6px,#f0f2f6 6px,#f0f2f6 12px)}
 .frame.has{background:#fff}
+.frame .clip{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.frame.adj{outline:2px dashed var(--ok);outline-offset:1px;cursor:grab}
 .frame img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
 .frame .lbl{position:absolute;inset-inline:0;bottom:0;text-align:center;font-size:10px;color:#6b7385;padding:2px 4px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frame .empty{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8b93a6;font-size:11px;pointer-events:none;text-align:center;padding:4px}

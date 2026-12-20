@@ -1,5 +1,5 @@
 /* ---------- workspace view: stage, rulers, frames, selection, drag/resize/marquee, guides, actions ---------- */
-I18N({tt_zout:['تصغير (-)','Zoom out (-)'],tt_zin:['تكبير (+)','Zoom in (+)'],tt_z100:['100% – الحجم الحقيقي (Ctrl+1)','100% – true size (Ctrl+1)'],tt_zfit:['ملاءمة الصفحة (Ctrl+0)','Fit page (Ctrl+0)'],tt_zfitw:['ملاءمة العرض (Ctrl+2)','Fit width (Ctrl+2)'],tt_hand:['أداة التحريك (مسافة)','Pan tool (Space)'],
+I18N({a_free:['تعبئة يدوية (اسحب الصورة داخل الإطار)','Manual fill (drag image inside frame)'],adjHint:['اسحب لتحريك الصورة داخل الإطار • العجلة للتكبير • Esc أو اضغط خارج الإطار للإنهاء','Drag to move the image inside the frame • wheel to zoom • Esc or click outside to finish'],fit_free:['يدوي','Manual'],pr_izoom:['تكبير الصورة','Image zoom'],tt_zout:['تصغير (-)','Zoom out (-)'],tt_zin:['تكبير (+)','Zoom in (+)'],tt_z100:['100% – الحجم الحقيقي (Ctrl+1)','100% – true size (Ctrl+1)'],tt_zfit:['ملاءمة الصفحة (Ctrl+0)','Fit page (Ctrl+0)'],tt_zfitw:['ملاءمة العرض (Ctrl+2)','Fit width (Ctrl+2)'],tt_hand:['أداة التحريك (مسافة)','Pan tool (Space)'],
  emptyFrame:['إطار فارغ','Empty frame'],dropHere:['اسحب صورة إلى هنا أو انقر مرتين','Drop an image here or double-click'],lowDpi:['{0} DPI','{0} DPI'],outside:['خارج منطقة الطباعة','Outside printable area'],
  hintWork:['اسحب الملفات إلى الصفحة • Space للتحريك • Ctrl+عجلة للتكبير','Drop files onto the page • Space to pan • Ctrl+wheel to zoom'],
  a_rotR:['تدوير 90° يمين','Rotate 90° right'],a_rotL:['تدوير 90° يسار','Rotate 90° left'],a_rot180:['تدوير 180°','Rotate 180°'],a_edit:['تحرير / قص…','Edit / crop…'],a_replace:['استبدال الصورة…','Replace image…'],a_clear:['إفراغ الإطار','Empty frame'],
@@ -22,7 +22,9 @@ const View={
     const ro=new ResizeObserver(()=>{if(S.view.fit==='page'||S.view.fit==='width')View.fit(S.view.fit,true);else View.layout();View.drawRulers();Panels&&Panels.autoCompact&&Panels.autoCompact();});
     ro.observe(this.work);
     this.work.addEventListener('scroll',()=>{View.drawRulers();View.positionFloat();},{passive:true});
-    this.work.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();View.zoomAt(S.view.zoom*(e.deltaY<0?1.1:1/1.1),e.clientX,e.clientY);}},{passive:false});
+    this.work.addEventListener('wheel',e=>{
+      if(View.adjust){const it=getItem(View.adjust);if(it&&it.img){e.preventDefault();it.iz=clamp((it.iz||1)*(e.deltaY<0?1.08:1/1.08),1,8);View.render();Panels.refreshProps&&Panels.refreshProps();S.dirty=true;return;}}
+      if(e.ctrlKey||e.metaKey){e.preventDefault();View.zoomAt(S.view.zoom*(e.deltaY<0?1.1:1/1.1),e.clientX,e.clientY);}},{passive:false});
     this.work.addEventListener('pointerdown',e=>Drag.down(e));
     this.work.addEventListener('dblclick',e=>View.dbl(e));
     this.work.addEventListener('contextmenu',e=>View.ctx(e));
@@ -83,7 +85,7 @@ const View={
   },
   /* ---- frames ---- */
   effDpi(it){const e=it.img&&S.imgs[it.img];if(!e)return null;const ar=e.w/e.h,fa=it.w/it.h;let iw=it.w,ih=it.h; // printed image size in mm (contain)
-    if(it.fit==='contain'){if(ar>fa)ih=it.w/ar;else iw=it.h*ar;}else if(it.fit==='cover'){if(ar>fa)iw=it.h*ar;else ih=it.w/ar;}
+    if(it.fit==='contain'){if(ar>fa)ih=it.w/ar;else iw=it.h*ar;}else if(it.fit==='cover'||it.fit==='free'){if(ar>fa)iw=it.h*ar;else ih=it.w/ar;if(it.fit==='free'){const z=Math.max(1,it.iz||1);iw*=z;ih*=z;}}
     return Math.round(Math.min(e.w/(iw/25.4),e.h/(ih/25.4)));},
   frameEl(it){
     const sc=this.scale(),e=it.img&&S.imgs[it.img];
@@ -91,7 +93,12 @@ const View={
     f.style.cssText=`left:${it.x*sc}px;top:${it.y*sc}px;width:${it.w*sc}px;height:${it.h*sc}px;`;
     if(it.border>0&&it.bstyle!=='none')f.style.border=`${Math.max(.6,it.border*sc)}px ${it.bstyle==='dashed'?'dashed':'solid'} ${it.bcolor||'#000'}`;else f.style.border='1px dashed #c3c9d6';
     f.style.boxSizing='border-box';
-    if(e){f.append(h('img',{src:e.url,draggable:'false',style:{objectFit:it.fit==='stretch'?'fill':it.fit}}));}
+    if(e){
+      let st={objectFit:it.fit==='stretch'?'fill':it.fit};
+      if(it.fit==='free'){const g=View.freeGeom(it,e);st={objectFit:'fill',inset:'auto',left:g.left+'px',top:g.top+'px',width:g.w+'px',height:g.h+'px'};}
+      f.append(h('div',{class:'clip'},h('img',{src:e.url,draggable:'false',style:st})));
+      if(View.adjust===it.id)f.classList.add('adj');
+    }
     else f.append(h('div',{class:'empty',html:ic('image',Math.min(22,Math.max(12,it.h*sc/4)))+(it.w*sc>90?`<span>${esc(it.label||t('emptyFrame'))}</span>`:'')}));
     if(it.label&&e&&it.h*sc>40&&S.set.showLabels)f.append(h('div',{class:'lbl'},it.label));
     // badges
@@ -117,6 +124,11 @@ const View={
     $('#zPct').textContent=Math.round(S.view.zoom*100)+'%';
     $('#hint').style.display=S.pages.every(p=>p.items.every(i=>!i.img))?'':'none';
   },
+  /** manual fill: image scaled to cover the frame times zoom iz, panned by fractions ix/iy (0..1). Returns px geometry inside the frame. */
+  freeGeom(it,e){const sc=this.scale(),fw=it.w*sc,fh=it.h*sc,z=Math.max(1,it.iz||1),s=Math.max(fw/e.w,fh/e.h)*z,w=e.w*s,hh=e.h*s;
+    return{w,h:hh,left:-(w-fw)*(it.ix??.5),top:-(hh-fh)*(it.iy??.5),s,fw,fh};},
+  startAdjust(it){if(!it||!it.img)return;hist(t('a_free'));if(it.fit!=='free'){it.fit='free';it.iz=it.iz||1;it.ix=.5;it.iy=.5;}this.adjust=it.id;S.sel=new Set([it.id]);App.renderAll();$('#hint').style.display='';$('#hint').textContent=t('adjHint');},
+  endAdjust(){if(!this.adjust)return;this.adjust=null;$('#hint').textContent=t('hintWork');App.renderAll();},
   frameAt(ev){const e=document.elementFromPoint(ev.clientX,ev.clientY);const f=e&&e.closest&&e.closest('#page .frame');return f?f.dataset.id:null;},
   dragOver(ev){$$('.frame.drop').forEach(f=>f.classList.remove('drop'));View.work.classList.toggle('over',!!ev);if(!ev)return;const id=View.frameAt(ev);if(id){const f=$(`.frame[data-id="${id}"]`);f&&f.classList.add('drop');}},
   select(ids,{add=false,toggle=false}={}){
@@ -134,7 +146,7 @@ const View={
     if(!sel.length||Drag.active){ft.classList.remove('on');return;}
     ft.innerHTML='';const one=sel.length===1?sel[0]:null;
     const B=(icn,tt,fn,on)=>ft.append(h('button',{class:'ib'+(on?' on':''),title:t(tt),onclick:e=>{e.stopPropagation();fn();}},h('span',{html:ic(icn)})));
-    if(one){B('rotateL','a_rotL',()=>Act.rotate(one,-90));B('rotate','a_rotR',()=>Act.rotate(one,90));if(one.img){B('crop','a_edit',()=>Editor.open(one));}
+    if(one){B('rotateL','a_rotL',()=>Act.rotate(one,-90));B('rotate','a_rotR',()=>Act.rotate(one,90));if(one.img){B('crop','a_edit',()=>Editor.open(one));B('maximize','a_free',()=>View.startAdjust(one),View.adjust===one.id);}
       if(partnerOf(one))B('swap','a_swap',()=>Act.swapPair(one));B('copy','a_dup',()=>Act.dup(one));B(one.lock?'unlock':'lock',one.lock?'unlock':'lock',()=>Layout.lock([one],!one.lock),one.lock);B('trash','a_del',()=>Act.del([one]));}
     else{B('al','al_l',()=>Layout.align(sel,'l'));B('ach','al_ch',()=>Layout.align(sel,'ch'));B('ar','al_r',()=>Layout.align(sel,'r'));B('at','al_t',()=>Layout.align(sel,'t'));B('acv','al_cv',()=>Layout.align(sel,'cv'));B('ab','al_b',()=>Layout.align(sel,'b'));
       B('dh','dist_h',()=>Layout.distribute(sel,'h'));B('dv','dist_v',()=>Layout.distribute(sel,'v'));B('group','group',()=>Layout.group(sel));B('trash','a_del',()=>Act.del(sel));}
@@ -155,7 +167,7 @@ const View={
       if(sel.length>1){rows.push(['group',t('group'),()=>Layout.group(sel),'Ctrl+G'],['ungroup',t('ungroup'),()=>Layout.ungroup(sel),'Ctrl+Shift+G'],['dh',t('dist_h'),()=>Layout.distribute(sel,'h')],['dv',t('dist_v'),()=>Layout.distribute(sel,'v')],'-',['copy',t('a_copy'),()=>Act.copy(),'Ctrl+C'],['trash',t('a_del'),()=>Act.del(sel),'Del']);}
       else{
         rows.push(['crop',t('a_edit'),()=>it.img?Editor.open(it):Import.pickFor(it.id)],['image',t('a_replace'),()=>Import.pickFor(it.id)]);
-        if(it.img)rows.push(['x',t('a_clear'),()=>Act.clearImg(it)]);
+        if(it.img)rows.push(['crop',t('a_free'),()=>View.startAdjust(it)],['x',t('a_clear'),()=>Act.clearImg(it)]);
         if(it.origImg)rows.push(['refresh',t('a_resetImg'),()=>Act.resetImg(it)]);
         rows.push('-',['rotate',t('a_rotR'),()=>Act.rotate(it,90),'R'],['rotateL',t('a_rotL'),()=>Act.rotate(it,-90)],['refresh',t('a_rot180'),()=>Act.rotate(it,180)],['swap',t('a_swapwh'),()=>Act.swapWH(it)]);
         if(partnerOf(it))rows.push(['swap',t('a_swap'),()=>Act.swapPair(it)]);
@@ -192,6 +204,7 @@ const Drag={
     const w=View.work;
     if(e.button===1||this.spaceDown||View.handTool){e.preventDefault();return this.startPan(e);}
     const hd=e.target.closest&&e.target.closest('.h'),fe=e.target.closest&&e.target.closest('#page .frame');
+    if(View.adjust){const it=getItem(View.adjust);if(it&&fe&&fe.dataset.id===it.id){e.preventDefault();return this.startImgPan(e,it);}if(!(e.target.closest&&e.target.closest('#floatTb'))){View.endAdjust();}}
     if(hd&&fe){return this.startResize(e,getItem(fe.dataset.id),hd.dataset.d);}
     if(fe){
       const it=getItem(fe.dataset.id);if(!it)return;
@@ -209,6 +222,15 @@ const Drag={
     const w=View.work,sx=e.clientX,sy=e.clientY,sl=w.scrollLeft,st=w.scrollTop;w.classList.add('panning');w.setPointerCapture&&w.setPointerCapture(e.pointerId);
     const mv=ev=>{w.scrollLeft=sl-(ev.clientX-sx);w.scrollTop=st-(ev.clientY-sy);},up=()=>{w.classList.remove('panning');w.removeEventListener('pointermove',mv);w.removeEventListener('pointerup',up);};
     w.addEventListener('pointermove',mv);w.addEventListener('pointerup',up);
+  },
+  startImgPan(e,it){
+    const ent=S.imgs[it.img],sx=e.clientX,sy=e.clientY,ix0=it.ix??.5,iy0=it.iy??.5;let moved=false;
+    View.work.setPointerCapture&&View.work.setPointerCapture(e.pointerId);
+    const mv=ev=>{if(!moved){moved=true;hist(t('a_free'));}const g=View.freeGeom(it,ent),ox=g.w-g.fw,oy=g.h-g.fh;
+      if(ox>0.5)it.ix=clamp(ix0-(ev.clientX-sx)/ox,0,1);if(oy>0.5)it.iy=clamp(iy0-(ev.clientY-sy)/oy,0,1);
+      const im=$(`.frame[data-id="${it.id}"] img`);if(im){const g2=View.freeGeom(it,ent);im.style.left=g2.left+'px';im.style.top=g2.top+'px';}};
+    const up=()=>{View.work.removeEventListener('pointermove',mv);View.work.removeEventListener('pointerup',up);S.dirty=true;App.changed();Panels.refreshProps&&Panels.refreshProps();};
+    View.work.addEventListener('pointermove',mv);View.work.addEventListener('pointerup',up);
   },
   startMove(e,it){
     const start=View.pagePt(e),ids=new Set();

@@ -28,14 +28,15 @@ const Export={
     }
     return{opts:o,pages,cx,cy};
   },
-  fitGeom(fit,fw,fh,iw,ih){
+  fitGeom(fit,fw,fh,iw,ih,it){
     const fa=fw/fh,ia=iw/ih;
+    if(fit==='free'&&it){const z=Math.max(1,it.iz||1);let sw,sh;if(ia>fa){sh=ih;sw=ih*fa;}else{sw=iw;sh=iw/fa;}sw/=z;sh/=z;return{dx:0,dy:0,dw:fw,dh:fh,sx:(iw-sw)*(it.ix??.5),sy:(ih-sh)*(it.iy??.5),sw,sh,crop:true};}
     if(fit==='stretch')return{dx:0,dy:0,dw:fw,dh:fh,sx:0,sy:0,sw:iw,sh:ih,crop:false};
     if(fit==='cover'){let sw,sh;if(ia>fa){sh=ih;sw=ih*fa;}else{sw=iw;sh=iw/fa;}return{dx:0,dy:0,dw:fw,dh:fh,sx:(iw-sw)/2,sy:(ih-sh)/2,sw,sh,crop:true};}
     const s=Math.min(fw/iw,fh/ih),dw=iw*s,dh=ih*s;return{dx:(fw-dw)/2,dy:(fh-dh)/2,dw,dh,sx:0,sy:0,sw:iw,sh:ih,crop:false};
   },
   /** geometry of the image inside the frame (mm, relative to frame). Fit is computed in uncalibrated space and then scaled per axis so physical size stays exact. */
-  geom(f,iw,ih){const g=this.fitGeom(f.fit,f.ow,f.oh,iw,ih);return{...g,dx:g.dx*f.cx,dw:g.dw*f.cx,dy:g.dy*f.cy,dh:g.dh*f.cy};},
+  geom(f,iw,ih){const g=this.fitGeom(f.fit,f.ow,f.oh,iw,ih,f.item);return{...g,dx:g.dx*f.cx,dw:g.dw*f.cx,dy:g.dy*f.cy,dh:g.dh*f.cy};},
   async _sniff(blob){const b=new Uint8Array(await blob.slice(0,4).arrayBuffer());if(b[0]===0xFF&&b[1]===0xD8)return'JPEG';if(b[0]===0x89&&b[1]===0x50)return'PNG';return null;},
   async _frameImage(f,o){
     const e=S.imgs[f.key],g=this.geom(f,e.w,e.h);
