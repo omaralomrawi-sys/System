@@ -1,5 +1,5 @@
 // ID Print – Electron shell: gives the web app full access to the computer's files (Desktop, Documents, drives…).
-const { app, BrowserWindow, ipcMain, session } = require('electron');
+const { app, BrowserWindow, ipcMain, session, dialog } = require('electron');
 const os = require('os');
 const { execFile } = require('child_process');
 const path = require('path');
@@ -12,6 +12,16 @@ function createWindow() {
     width: 1500, height: 920, minWidth: 1000, minHeight: 640,
     title: 'ID Print', autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
+  });
+  // The page asks to confirm leaving when there are unsaved images (beforeunload). Electron silently cancels
+  // the close in that case, so show an explicit dialog instead.
+  win.webContents.on('will-prevent-unload', (event) => {
+    const choice = dialog.showMessageBoxSync(win, {
+      type: 'question', buttons: ['إغلاق البرنامج / Close', 'رجوع / Stay'], defaultId: 1, cancelId: 1,
+      title: 'ID Print', message: 'توجد تغييرات غير محفوظة. هل تريد الإغلاق؟',
+      detail: 'Unsaved changes will be lost. Close anyway?'
+    });
+    if (choice === 0) event.preventDefault(); // ignore the page's veto and let the window close
   });
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
 }
