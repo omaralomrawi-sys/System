@@ -30,7 +30,9 @@ const Export={
   },
   fitGeom(fit,fw,fh,iw,ih,it){
     const fa=fw/fh,ia=iw/ih;
-    if(fit==='free'&&it){const z=Math.max(1,it.iz||1);let sw,sh;if(ia>fa){sh=ih;sw=ih*fa;}else{sw=iw;sh=iw/fa;}sw/=z;sh/=z;return{dx:0,dy:0,dw:fw,dh:fh,sx:(iw-sw)*(it.ix??.5),sy:(ih-sh)*(it.iy??.5),sw,sh,crop:true};}
+    if(fit==='free'&&it){const e=S.imgs[it.img],r=View.freeRect(it,e);const vx0=Math.max(0,r.x),vy0=Math.max(0,r.y),vx1=Math.min(fw,r.x+r.w),vy1=Math.min(fh,r.y+r.h);
+      if(vx1<=vx0||vy1<=vy0)return{dx:0,dy:0,dw:0,dh:0,sx:0,sy:0,sw:1,sh:1,crop:true,empty:true};
+      return{dx:vx0,dy:vy0,dw:vx1-vx0,dh:vy1-vy0,sx:(vx0-r.x)/r.w*iw,sy:(vy0-r.y)/r.h*ih,sw:(vx1-vx0)/r.w*iw,sh:(vy1-vy0)/r.h*ih,crop:true};}
     if(fit==='stretch')return{dx:0,dy:0,dw:fw,dh:fh,sx:0,sy:0,sw:iw,sh:ih,crop:false};
     if(fit==='cover'){let sw,sh;if(ia>fa){sh=ih;sw=ih*fa;}else{sw=iw;sh=iw/fa;}return{dx:0,dy:0,dw:fw,dh:fh,sx:(iw-sw)/2,sy:(ih-sh)/2,sw,sh,crop:true};}
     const s=Math.min(fw/iw,fh/ih),dw=iw*s,dh=ih*s;return{dx:(fw-dw)/2,dy:(fh-dh)/2,dw,dh,sx:0,sy:0,sw:iw,sh:ih,crop:false};
@@ -40,6 +42,7 @@ const Export={
   async _sniff(blob){const b=new Uint8Array(await blob.slice(0,4).arrayBuffer());if(b[0]===0xFF&&b[1]===0xD8)return'JPEG';if(b[0]===0x89&&b[1]===0x50)return'PNG';return null;},
   async _frameImage(f,o){
     const e=S.imgs[f.key],g=this.geom(f,e.w,e.h);
+    if(g.empty)return{g,empty:true};
     const reqW=g.dw/25.4*o.dpi,reqH=g.dh/25.4*o.dpi;
     const native=g.crop?g.sw:e.w;
     const type=await this._sniff(e.blob);
@@ -64,7 +67,7 @@ const Export={
       if(pi)pdf.addPage([W,H],orient);
       for(const f of m.pages[pi].frames){
         const im=await this._frameImage(f,o),g=im.g;
-        pdf.addImage(im.data,im.type,f.x+g.dx,f.y+g.dy,g.dw,g.dh,im.alias||undefined,'FAST');
+        if(!im.empty)pdf.addImage(im.data,im.type,f.x+g.dx,f.y+g.dy,g.dw,g.dh,im.alias||undefined,'FAST');
         if(f.border>0){const[r,gg,b]=this._hex(f.bcolor);pdf.setDrawColor(r,gg,b);pdf.setLineWidth(f.border);pdf.setLineDashPattern(f.bstyle==='dashed'?[2,1.2]:[],0);pdf.rect(f.x-f.border/2,f.y-f.border/2,f.w+f.border,f.h+f.border);pdf.setLineDashPattern([],0);}
         if(o.cropMarks){pdf.setDrawColor(0,0,0);pdf.setLineWidth(.1);this._marks(f).forEach(([a,b,c,d])=>pdf.line(a,b,c,d));}
         await sleep(0);
@@ -81,7 +84,7 @@ const Export={
       const pg=m.pages[pi],c=newCanvas(Math.round(pg.w*k),Math.round(pg.h*k)),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';
       for(const f of pg.frames){
         const e=S.imgs[f.key],g=this.geom(f,e.w,e.h),bmp=await Img.bitmap(f.key);
-        x.drawImage(bmp,g.sx,g.sy,g.sw,g.sh,(f.x+g.dx)*k,(f.y+g.dy)*k,g.dw*k,g.dh*k);bmp.close&&bmp.close();
+        if(!g.empty)x.drawImage(bmp,g.sx,g.sy,g.sw,g.sh,(f.x+g.dx)*k,(f.y+g.dy)*k,g.dw*k,g.dh*k);bmp.close&&bmp.close();
         if(f.border>0){x.strokeStyle=f.bcolor;x.lineWidth=f.border*k;x.setLineDash(f.bstyle==='dashed'?[2*k,1.2*k]:[]);x.strokeRect((f.x-f.border/2)*k,(f.y-f.border/2)*k,(f.w+f.border)*k,(f.h+f.border)*k);x.setLineDash([]);}
         if(o.cropMarks){x.strokeStyle='#000';x.lineWidth=Math.max(1,.1*k);this._marks(f).forEach(([a,b,cc,d])=>{x.beginPath();x.moveTo(a*k,b*k);x.lineTo(cc*k,d*k);x.stroke();});}
         await sleep(0);
@@ -134,7 +137,7 @@ const Export={
     pg.frames.forEach(f=>{
       const e=S.imgs[f.key],g=this.geom(f,e.w,e.h);
       if(f.border>0){d.append(h('div',{style:{position:'absolute',left:(f.x-f.border)+'mm',top:(f.y-f.border)+'mm',width:(f.w+2*f.border)+'mm',height:(f.h+2*f.border)+'mm',boxSizing:'border-box',border:`${f.border}mm ${f.bstyle==='dashed'?'dashed':'solid'} ${f.bcolor}`}}));}
-      d.append(h('div',{class:'pf',style:{position:'absolute',left:f.x+'mm',top:f.y+'mm',width:f.w+'mm',height:f.h+'mm',overflow:'hidden'}},h('img',{src:e.url,style:{position:'absolute',display:'block',maxWidth:'none',width:(e.w*g.dw/g.sw)+'mm',height:(e.h*g.dh/g.sh)+'mm',left:(g.dx-g.sx*g.dw/g.sw)+'mm',top:(g.dy-g.sy*g.dh/g.sh)+'mm'}})));
+      if(!g.empty)d.append(h('div',{class:'pf',style:{position:'absolute',left:f.x+'mm',top:f.y+'mm',width:f.w+'mm',height:f.h+'mm',overflow:'hidden'}},h('img',{src:e.url,style:{position:'absolute',display:'block',maxWidth:'none',width:(e.w*g.dw/g.sw)+'mm',height:(e.h*g.dh/g.sh)+'mm',left:(g.dx-g.sx*g.dw/g.sw)+'mm',top:(g.dy-g.sy*g.dh/g.sh)+'mm'}})));
       if(opts.cropMarks)this._marks(f).forEach(([a,b,c,dd])=>{const hz=b===dd;d.append(h('div',{style:{position:'absolute',background:'#000',left:Math.min(a,c)+'mm',top:Math.min(b,dd)+'mm',width:(hz?Math.abs(c-a):.1)+'mm',height:(hz?.1:Math.abs(dd-b))+'mm'}}));});
     });
     return d;

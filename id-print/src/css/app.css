@@ -156,3 +156,7 @@ body.fullws #top,body.fullws #bottom,body.fullws #side,body.fullws #split1{displ
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:var(--mut);background-clip:padding-box;border:2px solid transparent}::-webkit-scrollbar-corner{background:transparent}
 @media print{body>*:not(#printRoot){display:none!important}#printRoot{display:block!important}body{overflow:visible;background:#fff}}
 #printRoot{display:none}
+
+.adjbox{position:absolute;border:1.5px dashed var(--ok);pointer-events:none;box-sizing:border-box}
+.ah{position:absolute;width:11px;height:11px;margin:-6px 0 0 -6px;background:#fff;border:2px solid var(--ok);border-radius:3px;pointer-events:auto;z-index:25;touch-action:none}
+.ah[data-d=nw],.ah[data-d=se]{cursor:nwse-resize}.ah[data-d=ne],.ah[data-d=sw]{cursor:nesw-resize}.ah[data-d=n],.ah[data-d=s]{cursor:ns-resize}.ah[data-d=e],.ah[data-d=w]{cursor:ew-resize}

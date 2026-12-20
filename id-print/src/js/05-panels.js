@@ -150,8 +150,22 @@ const Panels={
     b.append(h('div',{class:'sec'},h('h4',{},t('pr_pos')),h('div',{class:'row'},h('label',{},'X'),num('x'),h('label',{style:{minWidth:'20px'}},'Y'),num('y')),h('div',{class:'row'},h('label',{},'W'),num('w',.1,5),h('label',{style:{minWidth:'20px'}},'H'),num('h',.1,5)),
       h('label',{class:'chk small'},h('input',{type:'checkbox',id:'keepRatio',checked:this.keepRatio!==false,onchange:ev=>{this.keepRatio=ev.target.checked;}}),t('pr_ratio'))));
     const seg=(k,opts,pre)=>h('div',{class:'seg'},...opts.map(o=>h('button',{class:it[k]===o?'on':'',onclick:()=>{if(o==='free')View.startAdjust(it);else this.setProp(it,k,o);}},t(pre+o))));
-    b.append(h('div',{class:'sec'},h('h4',{},t('pr_fit')),seg('fit',['contain','cover','stretch','free'],'fit_'),e?h('div',{class:'btnrow',style:{marginTop:'8px'}},h('button',{class:'btn sm',onclick:()=>View.startAdjust(it)},h('span',{html:ic('crop',14)}),t('a_free'))):null,it.fit==='free'?h('div',{class:'row'},h('label',{},t('pr_izoom')),h('input',{type:'range',min:1,max:6,step:.05,value:it.iz||1,style:{flex:1},oninput:ev=>{it.iz=+ev.target.value;View.render();},onchange:()=>{S.dirty=true;App.changed();}})):null));
+    b.append(h('div',{class:'sec'},h('h4',{},t('pr_fit')),seg('fit',['contain','cover','stretch','free'],'fit_'),e?h('div',{class:'btnrow',style:{marginTop:'8px'}},h('button',{class:'btn sm',onclick:()=>View.startAdjust(it)},h('span',{html:ic('crop',14)}),t('a_free'))):null,it.fit==='free'?this.freeFields(it):null));
     b.append(h('div',{class:'sec'},h('h4',{},t('pr_border')),h('div',{class:'row'},h('input',{type:'number',class:'in',step:.1,min:0,max:5,value:it.border,onchange:ev=>this.setProp(it,'border',+ev.target.value)}),h('span',{class:'muted small'},'mm'),h('input',{type:'color',class:'in',value:it.bcolor||'#000000',onchange:ev=>this.setProp(it,'bcolor',ev.target.value)}),seg('bstyle',['solid','dashed','none'],'bs_'))));
+  },
+  imgLock:true,
+  freeFields(it){
+    const e=S.imgs[it.img];if(!e)return null;const r=View.freeRect(it,e),ratio=r.w/r.h;
+    const f=(k,lab,v)=>h('input',{type:'number',class:'in',step:.1,value:r1(v),title:lab,onchange:ev=>{
+      hist(t('a_free'));let R={...View.freeRect(it,e)};const val=+ev.target.value;
+      if(k==='w'){R.w=Math.max(2,val);if(this.imgLock)R.h=R.w/ratio;}else if(k==='h'){R.h=Math.max(2,val);if(this.imgLock)R.w=R.h*ratio;}else R[k]=val;
+      View.setRect(it,R);View.render();Panels.showBot();}});
+    const B=(lab,fn)=>h('button',{class:'btn sm',onclick:()=>{hist(t('a_free'));fn();View.render();Panels.showBot();}},lab);
+    return h('div',{class:'sec'},h('h4',{},t('pr_imgrect')),
+      h('div',{class:'row'},h('label',{},t('widthMm')),f('w','W',r.w),h('label',{style:{minWidth:'20px'}},''),h('label',{},t('heightMm')),f('h','H',r.h)),
+      h('div',{class:'row'},h('label',{},'X'),f('x','X',r.x),h('label',{style:{minWidth:'20px'}},'Y'),f('y','Y',r.y)),
+      h('label',{class:'chk small'},h('input',{type:'checkbox',checked:this.imgLock,onchange:ev=>{this.imgLock=ev.target.checked;View.imgLock=this.imgLock;}}),t('pr_imglock')),
+      h('div',{class:'btnrow',style:{marginTop:'6px'}},B(t('btn_stretch'),()=>View.setRect(it,View.rectFor(it,e,'stretch'))),B(t('fit_cover'),()=>View.setRect(it,View.rectFor(it,e,'cover'))),B(t('fit_contain'),()=>View.setRect(it,View.rectFor(it,e,'contain')))));
   },
   setProp(it,k,v){
     hist(t('pr_'+({x:'pos',y:'pos',w:'pos',h:'pos'}[k]||'label')));
@@ -191,7 +205,7 @@ const Panels={
   },
   swapAll(){hist(t('sm_swapall'));const seen=new Set();page().items.forEach(i=>{if(i.pair&&!seen.has(i.pair)){seen.add(i.pair);const p=partnerOf(i);if(p){[i.x,p.x]=[p.x,i.x];[i.y,p.y]=[p.y,i.y];}}});App.renderAll();}
 };
-I18N({view:['العرض','View'],pg_snap2:['الالتصاق بالعناصر الأخرى','Snap to other objects'],custom:['مخصص','Custom'],ctrPageH:['توسيط أفقي بالصفحة','Centre on page ↔'],ctrPageV:['توسيط عمودي بالصفحة','Centre on page ↕'],uiReset:['أُعيد ضبط تخطيط الواجهة','UI layout reset'],saved:['تم الحفظ','Saved'],pgCount:['{0} صفحة','{0} page(s)'],untitled:['بدون عنوان','Untitled'],
+I18N({pr_imgrect:['حجم وموضع الصورة داخل الإطار (مم)','Image size & position inside frame (mm)'],pr_imglock:['قفل نسبة الصورة (ألغِه للتمديد الحر)','Keep image ratio (untick to stretch freely)'],btn_stretch:['تمديد لملء الإطار','Stretch to fill frame'],view:['العرض','View'],pg_snap2:['الالتصاق بالعناصر الأخرى','Snap to other objects'],custom:['مخصص','Custom'],ctrPageH:['توسيط أفقي بالصفحة','Centre on page ↔'],ctrPageV:['توسيط عمودي بالصفحة','Centre on page ↕'],uiReset:['أُعيد ضبط تخطيط الواجهة','UI layout reset'],saved:['تم الحفظ','Saved'],pgCount:['{0} صفحة','{0} page(s)'],untitled:['بدون عنوان','Untitled'],
  privacyNote:['خصوصية: كل المعالجة والتعرّف تتم داخل جهازك فقط. لا تُرفع أي صورة إلى الإنترنت.','Privacy: all processing and recognition happen on this device only. No image is uploaded anywhere.']});
 async function applyLayoutKeepImgs(o){const keep=S.imgs;await loadProject(o);}
 

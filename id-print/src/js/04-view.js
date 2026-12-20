@@ -1,5 +1,5 @@
 /* ---------- workspace view: stage, rulers, frames, selection, drag/resize/marquee, guides, actions ---------- */
-I18N({a_free:['تعبئة يدوية (اسحب الصورة داخل الإطار)','Manual fill (drag image inside frame)'],adjHint:['اسحب لتحريك الصورة داخل الإطار • العجلة للتكبير • Esc أو اضغط خارج الإطار للإنهاء','Drag to move the image inside the frame • wheel to zoom • Esc or click outside to finish'],fit_free:['يدوي','Manual'],pr_izoom:['تكبير الصورة','Image zoom'],tt_zout:['تصغير (-)','Zoom out (-)'],tt_zin:['تكبير (+)','Zoom in (+)'],tt_z100:['100% – الحجم الحقيقي (Ctrl+1)','100% – true size (Ctrl+1)'],tt_zfit:['ملاءمة الصفحة (Ctrl+0)','Fit page (Ctrl+0)'],tt_zfitw:['ملاءمة العرض (Ctrl+2)','Fit width (Ctrl+2)'],tt_hand:['أداة التحريك (مسافة)','Pan tool (Space)'],
+I18N({a_free:['تعبئة يدوية (اسحب الصورة داخل الإطار)','Manual fill (drag image inside frame)'],adjHint:['اسحب الصورة لتحريكها • اسحب المقابض الخضراء أو العجلة لتغيير الحجم (Shift = تمديد حر) • Esc للإنهاء','Drag to move the image inside the frame • wheel to zoom • Esc or click outside to finish'],fit_free:['يدوي','Manual'],pr_izoom:['تكبير الصورة','Image zoom'],tt_zout:['تصغير (-)','Zoom out (-)'],tt_zin:['تكبير (+)','Zoom in (+)'],tt_z100:['100% – الحجم الحقيقي (Ctrl+1)','100% – true size (Ctrl+1)'],tt_zfit:['ملاءمة الصفحة (Ctrl+0)','Fit page (Ctrl+0)'],tt_zfitw:['ملاءمة العرض (Ctrl+2)','Fit width (Ctrl+2)'],tt_hand:['أداة التحريك (مسافة)','Pan tool (Space)'],
  emptyFrame:['إطار فارغ','Empty frame'],dropHere:['اسحب صورة إلى هنا أو انقر مرتين','Drop an image here or double-click'],lowDpi:['{0} DPI','{0} DPI'],outside:['خارج منطقة الطباعة','Outside printable area'],
  hintWork:['اسحب الملفات إلى الصفحة • Space للتحريك • Ctrl+عجلة للتكبير','Drop files onto the page • Space to pan • Ctrl+wheel to zoom'],
  a_rotR:['تدوير 90° يمين','Rotate 90° right'],a_rotL:['تدوير 90° يسار','Rotate 90° left'],a_rot180:['تدوير 180°','Rotate 180°'],a_edit:['تحرير / قص…','Edit / crop…'],a_replace:['استبدال الصورة…','Replace image…'],a_clear:['إفراغ الإطار','Empty frame'],
@@ -23,7 +23,7 @@ const View={
     ro.observe(this.work);
     this.work.addEventListener('scroll',()=>{View.drawRulers();View.positionFloat();},{passive:true});
     this.work.addEventListener('wheel',e=>{
-      if(View.adjust){const it=getItem(View.adjust);if(it&&it.img){e.preventDefault();it.iz=clamp((it.iz||1)*(e.deltaY<0?1.08:1/1.08),1,8);View.render();Panels.refreshProps&&Panels.refreshProps();S.dirty=true;return;}}
+      if(View.adjust){const it=getItem(View.adjust);if(it&&it.img){e.preventDefault();const r=View.freeRect(it,S.imgs[it.img]),f=e.deltaY<0?1.05:1/1.05,cx=r.x+r.w/2,cy=r.y+r.h/2;View.setRect(it,{x:cx-r.w*f/2,y:cy-r.h*f/2,w:r.w*f,h:r.h*f});View.render();Panels.refreshProps&&Panels.refreshProps();S.dirty=true;return;}}
       if(e.ctrlKey||e.metaKey){e.preventDefault();View.zoomAt(S.view.zoom*(e.deltaY<0?1.1:1/1.1),e.clientX,e.clientY);}},{passive:false});
     this.work.addEventListener('pointerdown',e=>Drag.down(e));
     this.work.addEventListener('dblclick',e=>View.dbl(e));
@@ -85,7 +85,7 @@ const View={
   },
   /* ---- frames ---- */
   effDpi(it){const e=it.img&&S.imgs[it.img];if(!e)return null;const ar=e.w/e.h,fa=it.w/it.h;let iw=it.w,ih=it.h; // printed image size in mm (contain)
-    if(it.fit==='contain'){if(ar>fa)ih=it.w/ar;else iw=it.h*ar;}else if(it.fit==='cover'||it.fit==='free'){if(ar>fa)iw=it.h*ar;else ih=it.w/ar;if(it.fit==='free'){const z=Math.max(1,it.iz||1);iw*=z;ih*=z;}}
+    if(it.fit==='contain'){if(ar>fa)ih=it.w/ar;else iw=it.h*ar;}else if(it.fit==='cover'){if(ar>fa)iw=it.h*ar;else ih=it.w/ar;}else if(it.fit==='free'){const r=View.freeRect(it,e);iw=r.w;ih=r.h;}
     return Math.round(Math.min(e.w/(iw/25.4),e.h/(ih/25.4)));},
   frameEl(it){
     const sc=this.scale(),e=it.img&&S.imgs[it.img];
@@ -111,7 +111,7 @@ const View={
   render(){
     this.layout();this.frames.innerHTML='';
     page().items.forEach(it=>this.frames.append(this.frameEl(it)));
-    this.updateChrome();this.positionFloat();this.drawRulers();
+    this.updateChrome();this.positionFloat();this.drawRulers();this.drawAdjust();
   },
   updateChrome(){
     const n=page().items.length,filled=S.pages.reduce((a,p)=>a+p.items.filter(i=>i.img).length,0);
@@ -124,10 +124,24 @@ const View={
     $('#zPct').textContent=Math.round(S.view.zoom*100)+'%';
     $('#hint').style.display=S.pages.every(p=>p.items.every(i=>!i.img))?'':'none';
   },
-  /** manual fill: image scaled to cover the frame times zoom iz, panned by fractions ix/iy (0..1). Returns px geometry inside the frame. */
-  freeGeom(it,e){const sc=this.scale(),fw=it.w*sc,fh=it.h*sc,z=Math.max(1,it.iz||1),s=Math.max(fw/e.w,fh/e.h)*z,w=e.w*s,hh=e.h*s;
-    return{w,h:hh,left:-(w-fw)*(it.ix??.5),top:-(hh-fh)*(it.iy??.5),s,fw,fh};},
-  startAdjust(it){if(!it||!it.img)return;hist(t('a_free'));if(it.fit!=='free'){it.fit='free';it.iz=it.iz||1;it.ix=.5;it.iy=.5;}this.adjust=it.id;S.sel=new Set([it.id]);App.renderAll();$('#hint').style.display='';$('#hint').textContent=t('adjHint');},
+  /** manual fill: the image occupies an arbitrary rectangle (gx,gy,gw,gh in mm, relative to the frame); the frame clips it. */
+  rectFor(it,e,mode){const fw=it.w,fh=it.h;
+    if(mode==='stretch')return{x:0,y:0,w:fw,h:fh};
+    const s=mode==='cover'?Math.max(fw/e.w,fh/e.h):Math.min(fw/e.w,fh/e.h),w=e.w*s,hh=e.h*s;return{x:(fw-w)/2,y:(fh-hh)/2,w,h:hh};},
+  freeRect(it,e){if(it.gw>0&&it.gh>0)return{x:it.gx||0,y:it.gy||0,w:it.gw,h:it.gh};return this.rectFor(it,e,'cover');},
+  setRect(it,r){it.gx=r1(r.x);it.gy=r1(r.y);it.gw=r1(Math.max(2,r.w));it.gh=r1(Math.max(2,r.h));},
+  freeGeom(it,e){const sc=this.scale(),r=this.freeRect(it,e);return{w:r.w*sc,h:r.h*sc,left:r.x*sc,top:r.y*sc};},
+  startAdjust(it){if(!it||!it.img)return;const e=S.imgs[it.img];hist(t('a_free'));
+    if(it.fit!=='free'){this.setRect(it,this.rectFor(it,e,it.fit==='contain'||it.fit==='cover'||it.fit==='stretch'?it.fit:'cover'));it.fit='free';}
+    this.adjust=it.id;S.sel=new Set([it.id]);App.renderAll();$('#hint').style.display='';$('#hint').textContent=t('adjHint');},
+  /** drawn in the overlay while adjusting: outline of the full image rectangle + 8 resize handles */
+  drawAdjust(){
+    const ov=this.ov;$$('.adjx',ov).forEach(n=>n.remove());if(!this.adjust)return;const it=getItem(this.adjust);if(!it||!it.img)return;
+    const e=S.imgs[it.img],r=this.freeRect(it,e),sc=this.scale(),X=(it.x+r.x)*sc,Y=(it.y+r.y)*sc,W=r.w*sc,H=r.h*sc;
+    ov.append(h('div',{class:'adjx adjbox',style:{left:X+'px',top:Y+'px',width:W+'px',height:H+'px'}}));
+    [['nw',0,0],['n',.5,0],['ne',1,0],['e',1,.5],['se',1,1],['s',.5,1],['sw',0,1],['w',0,.5]].forEach(([d,fx,fy])=>ov.append(h('div',{class:'adjx ah','data-d':d,style:{left:(X+W*fx)+'px',top:(Y+H*fy)+'px'}})));
+    ov.append(h('div',{class:'dim adjx',style:{left:(X+W/2)+'px',top:(Y+H+4)+'px',transform:'translate(-50%,0)'}},`${r1(r.w)} × ${r1(r.h)} mm`));
+  },
   endAdjust(){if(!this.adjust)return;this.adjust=null;$('#hint').textContent=t('hintWork');App.renderAll();},
   frameAt(ev){const e=document.elementFromPoint(ev.clientX,ev.clientY);const f=e&&e.closest&&e.closest('#page .frame');return f?f.dataset.id:null;},
   dragOver(ev){$$('.frame.drop').forEach(f=>f.classList.remove('drop'));View.work.classList.toggle('over',!!ev);if(!ev)return;const id=View.frameAt(ev);if(id){const f=$(`.frame[data-id="${id}"]`);f&&f.classList.add('drop');}},
@@ -204,6 +218,7 @@ const Drag={
     const w=View.work;
     if(e.button===1||this.spaceDown||View.handTool){e.preventDefault();return this.startPan(e);}
     const hd=e.target.closest&&e.target.closest('.h'),fe=e.target.closest&&e.target.closest('#page .frame');
+    if(View.adjust){const ah=e.target.closest&&e.target.closest('.ah'),ait=getItem(View.adjust);if(ah&&ait)return this.startImgResize(e,ait,ah.dataset.d);}
     if(View.adjust){const it=getItem(View.adjust);if(it&&fe&&fe.dataset.id===it.id){e.preventDefault();return this.startImgPan(e,it);}if(!(e.target.closest&&e.target.closest('#floatTb'))){View.endAdjust();}}
     if(hd&&fe){return this.startResize(e,getItem(fe.dataset.id),hd.dataset.d);}
     if(fe){
@@ -224,11 +239,22 @@ const Drag={
     w.addEventListener('pointermove',mv);w.addEventListener('pointerup',up);
   },
   startImgPan(e,it){
-    const ent=S.imgs[it.img],sx=e.clientX,sy=e.clientY,ix0=it.ix??.5,iy0=it.iy??.5;let moved=false;
+    const ent=S.imgs[it.img],sx=e.clientX,sy=e.clientY,r0=View.freeRect(it,ent);let moved=false;
     View.work.setPointerCapture&&View.work.setPointerCapture(e.pointerId);
-    const mv=ev=>{if(!moved){moved=true;hist(t('a_free'));}const g=View.freeGeom(it,ent),ox=g.w-g.fw,oy=g.h-g.fh;
-      if(ox>0.5)it.ix=clamp(ix0-(ev.clientX-sx)/ox,0,1);if(oy>0.5)it.iy=clamp(iy0-(ev.clientY-sy)/oy,0,1);
-      const im=$(`.frame[data-id="${it.id}"] img`);if(im){const g2=View.freeGeom(it,ent);im.style.left=g2.left+'px';im.style.top=g2.top+'px';}};
+    const mv=ev=>{if(!moved){moved=true;hist(t('a_free'));}const sc=View.scale();
+      const x=clamp(r0.x+(ev.clientX-sx)/sc,-r0.w+5,it.w-5),y=clamp(r0.y+(ev.clientY-sy)/sc,-r0.h+5,it.h-5);View.setRect(it,{x,y,w:r0.w,h:r0.h});
+      const im=$(`.frame[data-id="${it.id}"] img`);if(im){const g=View.freeGeom(it,ent);im.style.left=g.left+'px';im.style.top=g.top+'px';}View.drawAdjust();};
+    const up=()=>{View.work.removeEventListener('pointermove',mv);View.work.removeEventListener('pointerup',up);S.dirty=true;App.changed();Panels.refreshProps&&Panels.refreshProps();};
+    View.work.addEventListener('pointermove',mv);View.work.addEventListener('pointerup',up);
+  },
+  startImgResize(e,it,d){
+    e.preventDefault();e.stopPropagation();const ent=S.imgs[it.img],r0=View.freeRect(it,ent),start=View.pagePt(e),ratio=r0.w/r0.h;hist(t('a_free'));
+    View.work.setPointerCapture&&View.work.setPointerCapture(e.pointerId);
+    const mv=ev=>{const pt=View.pagePt(ev),dx=pt.x-start.x,dy=pt.y-start.y;let x=r0.x,y=r0.y,w=r0.w,hh=r0.h;
+      if(d.includes('e'))w=r0.w+dx;if(d.includes('s'))hh=r0.h+dy;if(d.includes('w')){w=r0.w-dx;x=r0.x+dx;}if(d.includes('n')){hh=r0.h-dy;y=r0.y+dy;}
+      const keep=(View.imgLock!==false)!==ev.shiftKey;
+      if(keep&&d.length===2){const nh=w/ratio,nw=hh*ratio;if(Math.abs(w-r0.w)>=Math.abs(hh-r0.h)){if(d.includes('n'))y=r0.y+r0.h-nh;hh=nh;}else{if(d.includes('w'))x=r0.x+r0.w-nw;w=nw;}}
+      w=Math.max(2,w);hh=Math.max(2,hh);View.setRect(it,{x,y,w,h:hh});View.render();};
     const up=()=>{View.work.removeEventListener('pointermove',mv);View.work.removeEventListener('pointerup',up);S.dirty=true;App.changed();Panels.refreshProps&&Panels.refreshProps();};
     View.work.addEventListener('pointermove',mv);View.work.addEventListener('pointerup',up);
   },
